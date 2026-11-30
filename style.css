@@ -100,6 +100,17 @@ button{
     font-size: 0.6rem;
      padding: 0 0;
 }
+.cat-btn{
+    height:1rem;
+    margin-top: 0rem;
+    font-size: 0.6rem;
+    padding: 0 0;
+    background-color: none;
+}
+.catagories{
+    display:flex;
+    align-items: center;
+}
 #open{
     background-color:greenyellow ;
     align-self: center;
@@ -156,4 +167,5 @@ display: none;
 }
 #total{
     font-size: 3rem;
+    color:black;
 }
