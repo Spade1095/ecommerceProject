@@ -20,7 +20,13 @@ const items = [
     { name: "Ripe Bananas (Single Hand / 12 count)", price: 4.99,id:18 ,catagory: ["Normal"], image: "./", stock: 10 },
     { name: "Dehydrated Banana Chips (Bag)", price: 2.79,id:19 ,catagory: ["Special"], image: "./", stock: 10 }
 ];
-const codes =["JustinSmells", "My naem is Mosekova and I need you to fix my printer", "kachow"];
+const codes =["JustinSmells", "Mosekova", "Kachow","RickieDaBest"];
+const codeAmounts = {
+    JustinSmells: 0.85,
+    Mosekova:1.5,
+    Kachow:0.85,
+    RickieDaBest:1.1
+};
 let cart ={};
 let stuffInCart=[];
 let codeActive = false;
@@ -58,10 +64,13 @@ function removeCart(remove){
 // cart = removeCart(cart, ["Oats"])
 // console.log(cart)
 
-function findTotal(cart){
+function findTotal(){
     let total = 0
-    for( i=0; i<cart.length; i++){
-        total = total + cart[i].price
+    for( i=0; i<stuffInCart.length; i++){
+        total = total + cart[stuffInCart[i]].price * cart[stuffInCart[i]].count
+    }
+    if(codeActive){
+        total = Math.round((total * codeAmounts[codeActive] * 100)/100); //apply code and round to 2 decimals
     }
     return total
 }
@@ -80,12 +89,13 @@ function filter(filter){
 // console.log(filter("Fruit"))
 
 function applyCode(input){
-    if(codes.some(item => item === input) && codeActive === false){
-        codeActive = input;
+    if(codes.some(item => item === input) && codeActive === false){ //if in coupon list
+        codeActive = input; 
     }else{
         console.log("Invalid Code");
-        return "no"
+        return false
     }
+    updateRecipt();
 }
 // applyCode("oiwerhtio")
 // console.log(codeActive)
@@ -125,9 +135,7 @@ function injectList(item,num,con) {
         </div>
         `
     );
-    console.log(cart);
 };
-console.log(cart);
 
 function updateRecipt(num){
     document.querySelector("#cartReceipt").innerHTML = ""; //clear
@@ -145,7 +153,9 @@ function updateRecipt(num){
 );
 //do total
     const totalP = document.querySelector("#total")
-    totalP.
+    console.log(findTotal())
+    totalP.innerHTML = "Total:"+ String(findTotal());
+    // totalP.innerHTML = `Total: ${findTotal()}`;
 }
 function filterByCat(category) {
   document.querySelectorAll(".card").forEach((card) => {
@@ -174,7 +184,6 @@ buttons.forEach((button) =>
 );
 
 //remove from cart btns
-//no work maybe doing add and remove at same time?
 
 //open cart
 const cartBtn = document.querySelector("#open");
@@ -193,14 +202,20 @@ cartBtnClose.addEventListener("click", function(){
 
 //coupon code btn
 document.querySelector("form").addEventListener("submit", function(event){
-
-        event.preventDefault()
-        console.log("submitted")
-        let x = document.querySelector("#coupon")
-        console.log(x.value)
+        event.preventDefault();
+        console.log("submitted");
+        let x = document.querySelector("#coupon");
+        applyCode(x.value.trim());
         x.value = ""
 });
+//remove code btn
+const removeCodeBtn = document.querySelector("#remove-btn");
+removeCodeBtn.addEventListener("click", function(){
+    removeCode();
+});
 
+
+//fliter btns
 const catBtn = document.querySelectorAll("button.cat-btn");
 catBtn.forEach((button) =>
     button.addEventListener("click",function(event){
@@ -209,6 +224,7 @@ catBtn.forEach((button) =>
     }),
 );
 
+//change so only round at end when display fix remove code button
 
 
 
