@@ -70,7 +70,7 @@ function findTotal(){
         total = total + cart[stuffInCart[i]].price * cart[stuffInCart[i]].count
     }
     if(codeActive){
-        total = Math.round((total * codeAmounts[codeActive] * 100)/100); //apply code and round to 2 decimals
+        total = total * codeAmounts[codeActive]; //apply code and round to 2 decimals
     }
     return total
 }
@@ -152,9 +152,9 @@ function updateRecipt(num){
   }),
 );
 //do total
-    const totalP = document.querySelector("#total")
-    console.log(findTotal())
-    totalP.innerHTML = "Total:"+ String(findTotal());
+    const totalP = document.querySelector("#total");
+    console.log(findTotal());
+    totalP.innerHTML = "Total:"+ findTotal().toFixed(2);
     // totalP.innerHTML = `Total: ${findTotal()}`;
 }
 function filterByCat(category) {
@@ -212,6 +212,7 @@ document.querySelector("form").addEventListener("submit", function(event){
 const removeCodeBtn = document.querySelector("#remove-btn");
 removeCodeBtn.addEventListener("click", function(){
     removeCode();
+    updateRecipt();
 });
 
 
