@@ -43,6 +43,13 @@ if (add.stock>0){
     }else{
         const outPop = document.querySelector("div.outPop");
         outPop.style.display = "flex"
+        //close out of stock btn
+    const outBtn = document.querySelector("#outClose");
+    outBtn.addEventListener("click", function(){
+    const outPop = document.querySelector("div.outPop");
+    outPop.style.display = "none"
+    console.log("test")
+})
         return false
 
 }
@@ -68,7 +75,7 @@ function removeCart(remove){
 
 function findTotal(){
     let total = 0
-    for( i=0; i<stuffInCart.length; i++){
+    for(let i=0; i<stuffInCart.length; i++){
         total = total + cart[stuffInCart[i]].price * cart[stuffInCart[i]].count
     }
     if(codeActive){
@@ -80,7 +87,7 @@ function findTotal(){
 
 function filter(filter){
     let filteredItems = []
-    for(i=0; i<items.length; i++){
+    for(let i=0; i<items.length; i++){
         if(items[i].catagory.includes(filter)){
             filteredItems.push(items[i])
         }
@@ -216,13 +223,7 @@ removeCodeBtn.addEventListener("click", function(){
     removeCode();
     updateRecipt();
 });
-//close out of stock btn
-const outBtn = document.querySelector("#outClose");
-outBtn.addEventListener("click", function(){
-    const outPop = document.querySelector("div.outPop");
-    outPop.style.display = "none"
-    console.log("test")
-})
+
 
 
 //fliter btns
