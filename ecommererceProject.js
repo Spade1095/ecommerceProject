@@ -8,7 +8,7 @@ const items = [
     { name: "Plantains / Green Cooking Bananas", price: 2.49,id:6 ,catagory: ["Exotic"], image: "./img/plantains.jpg", stock: 10 },
     { name: "Organic Yellow Bananas", price: 2.89,id:7 ,catagory: ["Organic"], image: "./img/organicBanana.jpg", stock: 10 },
     { name: "Single Large Yellow Banana", price: 0.59,id:8 ,catagory: ["Special"], image: "./img/largeBanana.jpg", stock: 10 },
-    { name: "Single Green Banana", price: 0.49,id:9 ,catagory: ["Special"], image: "/.img/singleGreenBanana.jpg", stock: 10 },
+    { name: "Single Green Banana", price: 0.49,id:9 ,catagory: ["Special"], image: "./img/singleGreenBanana.jpg", stock: 10 },
     { name: "Manzano Apple Bananas", price: 3.19,id:10 ,catagory: ["Exotic"], image: "./img/manzanoBanana.jpg", stock: 10 },
     { name: "Frozen Banana Chunks", price: 3.99,id:11 ,catagory: ["Special"], image: "./img/bananaChuncks.jpg", stock: 10 },
     { name: "Blue Java Ice Cream Bananas", price: 4.49,id:12 ,catagory: ["Exotic"], image: "./img/blueBanana.jpg", stock: 10 },
@@ -17,8 +17,8 @@ const items = [
     { name: "Bulk Box of Bananas", price: 8.99,id:15 ,catagory: ["Normal"], image: "./img/bananaBox.jpg", stock: 10 },
     { name: "Mini Organic Bananas", price: 3.29,id:16 ,catagory: ["Organic"], image: "./img/miniOrgBanana.webp", stock: 10 },
     { name: "Half-Ripe Bananas", price: 1.89,id:17 ,catagory: ["Normal"], image: "./img/halfRipeBanana.jpg", stock: 10 },
-    { name: "Ripe Bananas", price: 4.99,id:18 ,catagory: ["Normal"], image: "./", stock: 10 },
-    { name: "Dehydrated Banana Chips", price: 2.79,id:19 ,catagory: ["Special"], image: "./", stock: 10 }
+    { name: "Ripe Bananas", price: 4.99,id:18 ,catagory: ["Normal"], image: "./img/ripeBanana.jpg", stock: 10 },
+    { name: "Dehydrated Banana Chips", price: 2.79,id:19 ,catagory: ["Special"], image: "./img/bananaChips.jpg", stock: 10 }
 ];
 const codes =["JustinSmells", "Mosekova", "Kachow","RickieDaBest"];
 const codeAmounts = {
@@ -41,6 +41,8 @@ if (add.stock>0){
         }
     items[add.id].stock = add.stock - 1
     }else{
+        const outPop = document.querySelector("div.outPop");
+        outPop.style.display = "flex"
         return false
 
 }
@@ -188,7 +190,7 @@ buttons.forEach((button) =>
 //open cart
 const cartBtn = document.querySelector("#open");
 const popUp = document.querySelector("div.pop");
-const reciet = document.querySelector("#reciet");
+// const reciet = document.querySelector("#reciet");
 cartBtn.addEventListener("click", function () {
     popUp.style.display = "flex";
     updateRecipt();
@@ -214,6 +216,13 @@ removeCodeBtn.addEventListener("click", function(){
     removeCode();
     updateRecipt();
 });
+//close out of stock btn
+const outBtn = document.querySelector("#outClose");
+outBtn.addEventListener("click", function(){
+    const outPop = document.querySelector("div.outPop");
+    outPop.style.display = "none"
+    console.log("test")
+})
 
 
 //fliter btns
@@ -225,7 +234,7 @@ catBtn.forEach((button) =>
     }),
 );
 
-//change so only round at end when display fix remove code button
+
 
 
 
